@@ -88,6 +88,10 @@ wrangler.jsonc           Worker config
 .github/workflows/deploy.yml
 ```
 
+## Growth
+
+`growth/` holds the customer-acquisition workspace: public community leads, outreach drafts that are never sent without approval, a weekly loop and its log. Nothing there is a claim about users or customers.
+
 ## Adding or correcting names
 
 Edit `src/data/names.ts`. Each entry needs a unique `slug`, a `region`, a `culture`, a concise `meaning`, a `gender` and one of the twelve zodiac signs. Run `npm run build` before opening a PR.

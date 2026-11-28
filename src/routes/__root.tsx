@@ -57,6 +57,11 @@ function RootLayout() {
       </main>
       <footer className="shell footer">
         <p>BaybyName — an editorial atlas of old-world names. Zodiac pairings are a creative index, not astrology.</p>
+        <p>
+          <a href="https://github.com/imanbarati/baybyname/issues/new?title=Suggest%20a%20name" target="_blank" rel="noreferrer">
+            Suggest a name
+          </a>
+        </p>
       </footer>
       </body>
     </html>

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { findByName, NAMES, ZODIACS } from '../../data/names'
 import { breadcrumb, seo } from '../../lib/seo'
+import ShareButton from '../../components/ShareButton'
 
 export const Route = createFileRoute('/name/$slug')({
   head: ({ params }) => {
@@ -91,6 +92,22 @@ function NameDetail() {
           </div>
         </section>
       )}
+
+      <section className="detail-panel" aria-labelledby="share-heading">
+        <h2 id="share-heading">Share or contribute</h2>
+        <p className="meaning">Send this name to someone choosing, or suggest an addition to the atlas.</p>
+        <div className="tags">
+          <ShareButton path={`/name/${name.slug}`} label={name.name} />
+          <a
+            className="chip"
+            href={`https://github.com/imanbarati/baybyname/issues/new?title=Suggest%20a%20name&body=Name%3A%20%0ARegion%3A%20%0ACulture%3A%20%0AMeaning%3A%20%0ASource%3A%20`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Suggest a name
+          </a>
+        </div>
+      </section>
 
       <p style={{ marginTop: 'var(--s6)' }}>
         <Link to="/" className="button button-quiet">← Back to the atlas</Link>
