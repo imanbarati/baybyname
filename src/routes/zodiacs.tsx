@@ -1,7 +1,19 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { NAMES, ZODIACS } from '../data/names'
+import { canonical, seo } from '../lib/seo'
 
 export const Route = createFileRoute('/zodiacs')({
+  head: () => seo({
+    title: 'Twelve zodiac signs in the name atlas | BaybyName',
+    description: 'Tropical zodiac dates, elements and the old-world names paired with each sign.',
+    path: '/zodiacs',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Zodiac reference',
+      url: canonical('/zodiacs') ?? undefined,
+    },
+  }),
   component: Zodiacs,
 })
 

@@ -1,32 +1,48 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Link, Outlet } from '@tanstack/react-router'
 import '../styles.css'
+import { canonical, DEFAULT_DESCRIPTION, seo, SITE_NAME } from '../lib/seo'
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { title: 'BaybyName — old-world names, meanings and star signs' },
-      {
-        name: 'description',
-        content:
-          'Browse a curated atlas of pre-modern names from every old-world region, with meanings, cultures and zodiac pairings.',
+  head: () => {
+    const base = seo({
+      title: 'BaybyName — old-world names, meanings and star signs',
+      description: DEFAULT_DESCRIPTION,
+      path: '/',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        description: DEFAULT_DESCRIPTION,
+        url: canonical('/') ?? undefined,
       },
-    ],
-    links: [
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Mulish:wght@400;600;700&display=swap',
-      },
-    ],
-  }),
+    })
+    return {
+      ...base,
+      // Child routes provide their own canonical and og:url. Keeping the
+      // site-wide ones would emit two canonical tags on every inner page.
+      meta: base.meta.filter((tag) => !('property' in tag && tag.property === 'og:url')),
+      links: [
+        ...base.links.filter((link) => link.rel !== 'canonical'),
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Mulish:wght@400;600;700&display=swap',
+        },
+      ],
+    }
+  },
   component: RootLayout,
 })
 
 function RootLayout() {
   return (
-    <>
-      <div className="aurora" aria-hidden="true" />
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <div className="aurora" aria-hidden="true" />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="shell topbar">
         <Link to="/" className="brand">Bayby<span>Name</span></Link>
@@ -42,6 +58,7 @@ function RootLayout() {
       <footer className="shell footer">
         <p>BaybyName — an editorial atlas of old-world names. Zodiac pairings are a creative index, not astrology.</p>
       </footer>
-    </>
+      </body>
+    </html>
   )
 }

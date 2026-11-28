@@ -1,7 +1,39 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { findByName, NAMES, ZODIACS } from '../../data/names'
+import { breadcrumb, seo } from '../../lib/seo'
 
 export const Route = createFileRoute('/name/$slug')({
+  head: ({ params }) => {
+    const name = findByName(params.slug)
+    if (!name) {
+      return seo({
+        title: 'Name not found | BaybyName',
+        description: 'This name is not in the BaybyName atlas.',
+        path: `/name/${params.slug}`,
+      })
+    }
+    const path = `/name/${name.slug}`
+    return seo({
+      title: `${name.name} — meaning, origin and zodiac | BaybyName`,
+      description: `${name.name}: ${name.meaning}. A ${name.culture} name from ${name.region}, paired with ${name.zodiac}.`,
+      path,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'DefinedTerm',
+            name: name.name,
+            description: name.meaning,
+            inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'BaybyName old-world name atlas' },
+          },
+          breadcrumb([
+            { name: 'Names', path: '/' },
+            { name: name.name, path },
+          ]),
+        ],
+      },
+    })
+  },
   component: NameDetail,
 })
 

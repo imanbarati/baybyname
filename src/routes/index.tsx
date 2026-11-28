@@ -4,6 +4,7 @@ import {
   CULTURES, GENDERS, NAMES, REGIONS, ZODIACS,
   type ZodiacSign,
 } from '../data/names'
+import { canonical, seo } from '../lib/seo'
 
 type Search = {
   q: string
@@ -20,6 +21,19 @@ function str(value: unknown): string {
 }
 
 export const Route = createFileRoute('/')({
+  head: () => seo({
+    title: 'Browse old-world names by region, culture and star sign | BaybyName',
+    description:
+      'Search 70 names from 17 old-world regions with meanings, cultures and zodiac cues. Filter by region, culture, sign and gender.',
+    path: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Old-world name atlas',
+      description: 'A curated collection of pre-modern names with meanings and zodiac cues.',
+      url: canonical('/') ?? undefined,
+    },
+  }),
   validateSearch: (search: Record<string, unknown>): Search => ({
     q: str(search.q),
     region: str(search.region),

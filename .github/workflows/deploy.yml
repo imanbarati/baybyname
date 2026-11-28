@@ -24,6 +24,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Production build
         run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
 
   deploy:
     needs: verify
@@ -38,6 +40,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Production build for deploy
+        run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
       - name: Check Cloudflare credentials
         id: check
         run: |

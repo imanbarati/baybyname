@@ -53,7 +53,17 @@ Required repository secrets:
 | `CLOUDFLARE_API_TOKEN` | Wrangler API token with Workers Scripts edit permission |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
 
-No optional variables or runtime secrets are used — the dataset is static and checked in.
+No optional runtime secrets are used — the dataset is static and checked in.
+
+Optional build-time variable:
+
+| Name | Purpose |
+|---|---|
+| `VITE_SITE_URL` | Public origin used for canonical and Open Graph URLs, e.g. `https://your-worker.workers.dev`. When unset, canonical/og:url tags are omitted rather than guessed. |
+
+## SEO
+
+Server rendering means crawlers receive complete HTML. Each route emits its own title, description, Open Graph and Twitter tags, one canonical URL and JSON-LD structured data (`WebSite`, `CollectionPage`, `AboutPage`, `DefinedTerm` + breadcrumbs for name pages). `GET /sitemap.xml` generates all 70 name URLs plus the three static pages from the live request origin; `GET /robots.txt` points to that sitemap. Set `VITE_SITE_URL` in GitHub Actions variables if you want canonical URLs in the deployed build.
 
 To deploy manually:
 

@@ -1,7 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { CULTURES, NAMES, REGIONS } from '../data/names'
+import { canonical, seo } from '../lib/seo'
 
 export const Route = createFileRoute('/about')({
+  head: () => seo({
+    title: 'About the name collection | BaybyName',
+    description: 'How the BaybyName atlas is built: regions, cultures, meanings and editorial zodiac cues.',
+    path: '/about',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About BaybyName',
+      url: canonical('/about') ?? undefined,
+    },
+  }),
   component: About,
 })
 
