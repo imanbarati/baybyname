@@ -4,7 +4,7 @@ A searchable atlas of old-world baby names: region, culture, meaning, gender and
 
 ## What is here
 
-- 70 curated names across 17 regions and 30+ cultures (Aegean, Rome and Iberia, British Isles, Northern Europe, Central/Eastern Europe, Anatolia, ancient Egypt, Levant, Mesopotamia, pre-Islamic Persia, South Asia, East Asia, Mesoamerica, the Andes, West Africa, Southern Africa, Oceania).
+- 72 curated names across 17 regions and 30+ cultures (Aegean, Rome and Iberia, British Isles, Northern Europe, Central/Eastern Europe, Anatolia, ancient Egypt, Levant, Mesopotamia, pre-Islamic Persia, South Asia, East Asia, Mesoamerica, the Andes, West Africa, Southern Africa, Oceania).
 - Islamic and Arabic-origin names are deliberately outside this collection.
 - Search by name, meaning, culture or region; filter by region, culture, zodiac sign and gender. All filters are encoded in the URL, so back/forward and shared links restore state.
 - Detail pages with meaning, zodiac reference and nearby names from the same region.
