@@ -1,5 +1,7 @@
 # Outreach drafts — BaybyName
 
+**STATUS: user gave a blanket "go ahead" on 2026-11-28.** No post has been sent: no community account is connected, and posting rules still need checking. Treat this as approval to send once an authenticated channel exists, not as proof of contact.
+
 Nothing here has been posted. Every draft needs explicit approval and a rules check.
 
 ## Helpful answer template

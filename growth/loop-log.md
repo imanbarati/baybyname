@@ -8,3 +8,4 @@
 - Next: verify two community URLs, then draft one rule-compliant helpful answer for approval.
 - Approvals pending: all community posts.
 - Inbound signals confirmed: 0.
+- Approval: user said "go ahead" on 2026-11-28; no post was sent because no community account is connected. URL checks: Nameberry 200, What to Expect 200.
