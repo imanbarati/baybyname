@@ -3,6 +3,24 @@ import { findByName, NAMES, ZODIACS } from '../../data/names'
 import { breadcrumb, seo } from '../../lib/seo'
 import ShareButton from '../../components/ShareButton'
 
+// Comparison touchpoint: surface other atlas entries that share a word in the
+// meaning. Community name-advice threads are about choosing between options,
+// so a name page should offer a concrete next comparison rather than a dead end.
+const STOP_WORDS = new Set([
+  'the', 'and', 'with', 'from', 'that', 'this', 'name', 'names', 'gods', 'god',
+  'one', 'for', 'its', 'who', 'was', 'are', 'has', 'into', 'meaning', 'means',
+  'called', 'known', 'given', 'derived', 'often', 'also', 'used', 'word',
+])
+
+function relatedByMeaning(meaning: string, slug: string) {
+  const words = meaning.toLocaleLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !STOP_WORDS.has(w))
+  for (const word of words) {
+    const names = NAMES.filter((n) => n.slug !== slug && `${n.name} ${n.meaning}`.toLocaleLowerCase().includes(word))
+    if (names.length) return { word, names: names.slice(0, 6) }
+  }
+  return null
+}
+
 export const Route = createFileRoute('/name/$slug')({
   head: ({ params }) => {
     const name = findByName(params.slug)
@@ -54,6 +72,7 @@ function NameDetail() {
 
   const z = ZODIACS.find((item) => item.sign === name.zodiac)
   const neighbours = NAMES.filter((n) => n.region === name.region && n.slug !== name.slug).slice(0, 4)
+  const related = relatedByMeaning(name.meaning, name.slug)
 
   return (
     <article className="detail">
@@ -87,6 +106,18 @@ function NameDetail() {
           <h2 id="near-heading">Also from {name.region}</h2>
           <div className="tags">
             {neighbours.map((n) => (
+              <Link key={n.slug} to="/name/$slug" params={{ slug: n.slug }} className="chip">{n.name}</Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {related && (
+        <section className="detail-panel" aria-labelledby="related-heading">
+          <h2 id="related-heading">Names with a similar meaning</h2>
+          <p className="meaning">Other entries whose meaning also carries “{related.word}” — useful when weighing one name against another.</p>
+          <div className="tags">
+            {related.names.map((n) => (
               <Link key={n.slug} to="/name/$slug" params={{ slug: n.slug }} className="chip">{n.name}</Link>
             ))}
           </div>
